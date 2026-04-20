@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد الشذر | Mohammed Al-Shathar</title>
+    
+    <!-- ✅ أيقونة واحدة فقط - 512x512 PNG -->
+    <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    
+    <!-- Font Awesome 6.7.2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            min-height: 100vh;
+            color: #ffffff;
+            font-family: 'Inter', 'Cairo', -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #code-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #0a0e1a 0%, #0d111f 50%, #0a0e1a 100%);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 460px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 40px 30px;
+            
+            background: rgba(20, 30, 50, 0.35);
+            backdrop-filter: blur(60px) saturate(200%);
+            -webkit-backdrop-filter: blur(60px) saturate(200%);
+            border-radius: 48px;
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 0 0 0.5px rgba(255, 255, 255, 0.05),
+                0 30px 60px -20px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(0, 100, 255, 0.08),
+                inset 0 0 60px rgba(0, 150, 255, 0.03);
+            
+            opacity: 0;
+            animation: iosFadeIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes iosFadeIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 0 40px rgba(0, 150, 255, 0.15),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 0 60px rgba(0, 150, 255, 0.25),
+                0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            background: linear-gradient(135deg, #0066ff, #00a2ff);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            border: 3px solid rgba(20, 30, 50, 0.8);
+            box-shadow: 0 0 20px rgba(0, 150, 255, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #b0d4ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 150, 255, 0.2);
+            line-height: 1.2;
+        }
+
+        .title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #8a9fc0;
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .bio {
+            font-size: 14px;
+            color: #a0b4d0;
+            margin-bottom: 28px;
+            line-height: 1.7;
+            padding: 0 8px;
+            font-weight: 400;
+        }
+
+        .stats-card {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 28px;
+            padding: 16px 12px;
+            border-radius: 32px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-size: 26px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #b0d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6a8ab0;
+            font-weight: 500;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 16px;
+            
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .link-btn i {
+            font-size: 20px;
+            width: 28px;
+            text-align: center;
+            color: #4a9eff;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn span {
+            flex: 1;
+            text-align: left;
+        }
+
+        .link-btn .arrow-icon {
+            opacity: 0.4;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            color: #6a9eff;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-btn:hover .arrow-icon {
+            opacity: 0.8;
+            transform: translateX(-3px);
+        }
+
+        .link-btn[data-platform="youtube"]:hover i { color: #ff4444; }
+        .link-btn[data-platform="instagram"]:hover i { color: #e1306c; }
+        .link-btn[data-platform="x"]:hover i { color: #ffffff; }
+        .link-btn[data-platform="x"]:hover { border-color: rgba(255, 255, 255, 0.3); }
+        .link-btn[data-platform="telegram"]:hover i { color: #33aaff; }
+        .link-btn[data-platform="tiktok"]:hover i { color: #ffffff; }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #5a7a9a;
+            letter-spacing: -0.01em;
+        }
+
+        .footer-note i { margin-left: 4px; opacity: 0.6; }
+
+        @media (max-width: 500px) {
+            .container { padding: 32px 22px; border-radius: 36px; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="code-background"></canvas>
+
+    <div class="container">
+        <div class="profile-wrapper">
+            <!-- ✅ صورة الكارد -->
+            <img src="profile.png" alt="Mohammed Al-Shathar" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Mohammed+Al-Shathar&size=120&background=0066ff&color=fff'">
+            <div class="verified-badge">
+                <i class="fas fa-check"></i>
+            </div>
+        </div>
+
+        <h1>Mohammed Al-Shathar</h1>
+        <div class="title">مطور تطبيقات • مهندس حاسبات • صانع محتوى</div>
+        <p class="bio">
+            مهندس حاسبات، أنقل التقنية من خلف الشاشات إلى واجهة الإبداع. محتوى يبني فكرًا، ويصنع جيلًا تقنيًا واعيًا.
+        </p>
+
+        <div class="stats-card">
+            <div class="stat-item">
+                <div class="stat-number" id="followers-count">0</div>
+                <div class="stat-label">متابع</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">271+</div>
+                <div class="stat-label">مشاريع</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">سنوات</div>
+            </div>
+        </div>
+
+        <div class="links-grid">
+            <a href="https://youtube.com/@mw_60" class="link-btn" data-platform="youtube" target="_blank">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+                <i class="fas fa-arrow-left arrow-icon"></i>
+            </a>
+            <a href="https://instagram.com/mw_60" class="link-btn" data-platform="instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+                <i class="fas fa-arrow-left arrow-icon"></i>
+            </a>
+            <a href="https://x.com/MW_7s" class="link-btn" data-platform="x" target="_blank">
+                <i class="fab fa-x-twitter"></i>
+                <span>X</span>
+                <i class="fas fa-arrow-left arrow-icon"></i>
+            </a>
+            <a href="https://t.me/mw_3b" class="link-btn" data-platform="telegram" target="_blank">
+                <i class="fab fa-telegram-plane"></i>
+                <span>Telegram</span>
+                <i class="fas fa-arrow-left arrow-icon"></i>
+            </a>
+            <a href="https://tiktok.com/@mw_06" class="link-btn" data-platform="tiktok" target="_blank">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+                <i class="fas fa-arrow-left arrow-icon"></i>
+            </a>
+        </div>
+
+        <div class="footer-note">
+            <i class="far fa-clock"></i> متوفر للاستشارات • 2026
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            "use strict";
+
+            // --- Counter ---
+            const counterEl = document.getElementById('followers-count');
+            if (counterEl) {
+                const targetNumber = 4055;
+                let current = 0;
+                const step = Math.ceil(targetNumber / 45);
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= targetNumber) {
+                        counterEl.innerText = targetNumber.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counterEl.innerText = current.toLocaleString();
+                    }
+                }, 20);
+            }
+
+            // ===== خلفية الكودات والأيقونات =====
+            const canvas = document.getElementById('code-background');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let time = 0;
+            
+            let floatingIcons = [];
+            let codeSnippets = [];
+            let matrixColumns = [];
+
+            const iconList = [
+                { icon: 'fab fa-python', color: '#3776ab' },
+                { icon: 'fab fa-js', color: '#f7df1e' },
+                { icon: 'fab fa-java', color: '#007396' },
+                { icon: 'fab fa-html5', color: '#e34f26' },
+                { icon: 'fab fa-css3-alt', color: '#1572b6' },
+                { icon: 'fab fa-react', color: '#61dafb' },
+                { icon: 'fab fa-vuejs', color: '#42b883' },
+                { icon: 'fab fa-angular', color: '#dd0031' },
+                { icon: 'fab fa-node', color: '#339933' },
+                { icon: 'fab fa-php', color: '#777bb4' },
+                { icon: 'fab fa-swift', color: '#f05138' },
+                { icon: 'fab fa-rust', color: '#dea584' },
+                { icon: 'fab fa-x-twitter', color: '#ffffff' },
+                { icon: 'fas fa-code', color: '#6a9eff' },
+                { icon: 'fas fa-terminal', color: '#4af07a' },
+                { icon: 'fas fa-database', color: '#f0db4f' },
+                { icon: 'fas fa-cloud', color: '#a0d0ff' },
+                { icon: 'fas fa-microchip', color: '#00d4ff' },
+                { icon: 'fas fa-brain', color: '#ff6b9d' }
+            ];
+
+            const codeSamples = [
+                'function build() {', 'const app = new App();', 'await fetch("/api");',
+                'return <Component />;', 'if (connected) {', 'try { ... } catch {',
+                'class Engine {', 'import { useState }', 'println!("Hello");',
+                'def initialize', 'SELECT * FROM', 'docker run -it', 'npm install',
+                'git commit -m', 'brew install', 'pip install', 'cargo build',
+                'kubectl apply', 'terraform plan', 'async/await', 'X.connect()', '@MW_7s'
+            ];
+
+            function initBackground() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                
+                floatingIcons = [];
+                for (let i = 0; i < 40; i++) {
+                    const iconData = iconList[Math.floor(Math.random() * iconList.length)];
+                    floatingIcons.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.15,
+                        vy: (Math.random() - 0.5) * 0.1,
+                        size: Math.random() * 20 + 14,
+                        icon: iconData.icon,
+                        color: iconData.color,
+                        opacity: Math.random() * 0.1 + 0.04,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.003
+                    });
+                }
+                
+                codeSnippets = [];
+                for (let i = 0; i < 30; i++) {
+                    codeSnippets.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.08,
+                        vy: (Math.random() - 0.5) * 0.05,
+                        text: codeSamples[Math.floor(Math.random() * codeSamples.length)],
+                        fontSize: Math.random() * 10 + 12,
+                        opacity: Math.random() * 0.08 + 0.03,
+                        color: `hsl(${Math.random() * 60 + 200}, 60%, 65%)`
+                    });
+                }
+                
+                matrixColumns = [];
+                const colCount = Math.floor(width / 25);
+                for (let i = 0; i < colCount; i++) {
+                    matrixColumns.push({
+                        x: i * 25 + Math.random() * 10,
+                        y: Math.random() * height,
+                        speed: Math.random() * 0.6 + 0.2,
+                        chars: [],
+                        length: Math.floor(Math.random() * 8) + 4,
+                        opacity: Math.random() * 0.03 + 0.01
+                    });
+                    for (let j = 0; j < 20; j++) {
+                        matrixColumns[i].chars.push(String.fromCharCode(0x30A0 + Math.random() * 96));
+                    }
+                }
+            }
+
+            function drawMatrix() {
+                ctx.font = '12px "SF Mono", "Monaco", "Cascadia Code", monospace';
+                matrixColumns.forEach(col => {
+                    col.y += col.speed;
+                    if (col.y > height + 100) col.y = -100;
+                    for (let i = 0; i < col.length; i++) {
+                        const charY = col.y - i * 18;
+                        if (charY > 0 && charY < height) {
+                            const alpha = (1 - i / col.length) * col.opacity;
+                            const charIndex = Math.floor((time * 5 + i) % col.chars.length);
+                            ctx.fillStyle = `rgba(100, 200, 150, ${alpha})`;
+                            ctx.fillText(col.chars[charIndex], col.x, charY);
+                        }
+                    }
+                });
+            }
+
+            function drawFloatingIcons() {
+                time += 0.01;
+                floatingIcons.forEach(icon => {
+                    icon.x += icon.vx;
+                    icon.y += icon.vy;
+                    icon.rotation += icon.rotSpeed;
+                    
+                    if (icon.x < -50) icon.x = width + 50;
+                    if (icon.x > width + 50) icon.x = -50;
+                    if (icon.y < -50) icon.y = height + 50;
+                    if (icon.y > height + 50) icon.y = -50;
+                    
+                    ctx.save();
+                    ctx.translate(icon.x, icon.y);
+                    ctx.rotate(icon.rotation);
+                    ctx.font = `${icon.size}px "Font Awesome 6 Free", "Font Awesome 6 Brands"`;
+                    ctx.fillStyle = icon.color;
+                    ctx.globalAlpha = icon.opacity * (0.8 + Math.sin(time * 2 + icon.x * 0.01) * 0.2);
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    
+                    let iconChar = '\uf121';
+                    if (icon.icon.includes('python')) iconChar = '\uf3e2';
+                    else if (icon.icon.includes('js')) iconChar = '\uf3b9';
+                    else if (icon.icon.includes('java')) iconChar = '\uf4e4';
+                    else if (icon.icon.includes('html5')) iconChar = '\uf13b';
+                    else if (icon.icon.includes('css3')) iconChar = '\uf38b';
+                    else if (icon.icon.includes('react')) iconChar = '\uf41b';
+                    else if (icon.icon.includes('vuejs')) iconChar = '\uf41f';
+                    else if (icon.icon.includes('angular')) iconChar = '\uf420';
+                    else if (icon.icon.includes('node')) iconChar = '\uf419';
+                    else if (icon.icon.includes('php')) iconChar = '\uf457';
+                    else if (icon.icon.includes('swift')) iconChar = '\uf8e1';
+                    else if (icon.icon.includes('rust')) iconChar = '\ue07a';
+                    else if (icon.icon.includes('x-twitter')) iconChar = '\ue61b';
+                    else if (icon.icon.includes('code')) iconChar = '\uf121';
+                    else if (icon.icon.includes('terminal')) iconChar = '\uf120';
+                    else if (icon.icon.includes('database')) iconChar = '\uf1c0';
+                    else if (icon.icon.includes('cloud')) iconChar = '\uf0c2';
+                    else if (icon.icon.includes('microchip')) iconChar = '\uf2db';
+                    else if (icon.icon.includes('brain')) iconChar = '\uf5dc';
+                    
+                    ctx.fillText(iconChar, 0, 0);
+                    ctx.restore();
+                });
+                ctx.globalAlpha = 1;
+            }
+
+            function drawCodeSnippets() {
+                ctx.font = '12px "SF Mono", "Monaco", "Cascadia Code", monospace';
+                codeSnippets.forEach(snippet => {
+                    snippet.x += snippet.vx;
+                    snippet.y += snippet.vy;
+                    
+                    if (snippet.x < -200) snippet.x = width + 200;
+                    if (snippet.x > width + 200) snippet.x = -200;
+                    if (snippet.y < -50) snippet.y = height + 50;
+                    if (snippet.y > height + 50) snippet.y = -50;
+                    
+                    const alpha = snippet.opacity * (0.7 + Math.sin(time * 1.5 + snippet.x * 0.005) * 0.3);
+                    ctx.fillStyle = snippet.color;
+                    ctx.globalAlpha = alpha;
+                    ctx.font = `${snippet.fontSize}px "SF Mono", "Monaco", "Cascadia Code", monospace`;
+                    ctx.fillText(snippet.text, snippet.x, snippet.y);
+                    ctx.fillStyle = `rgba(100, 180, 255, ${alpha * 0.3})`;
+                    ctx.fillRect(snippet.x, snippet.y + 3, snippet.text.length * (snippet.fontSize * 0.6), 1);
+                });
+                ctx.globalAlpha = 1;
+            }
+
+            function drawGrid() {
+                ctx.strokeStyle = 'rgba(60, 100, 160, 0.02)';
+                ctx.lineWidth = 0.5;
+                const step = 50;
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += step) {
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                }
+                for (let y = 0; y <= height; y += step) {
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                }
+                ctx.stroke();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                drawGrid();
+                drawMatrix();
+                drawCodeSnippets();
+                drawFloatingIcons();
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => initBackground());
+            initBackground();
+            animate();
+        })();
+    </script>
+</body>
+</html>
